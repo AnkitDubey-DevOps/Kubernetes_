@@ -129,3 +129,112 @@ It helps us separate applications, teams and environments like Dev, Test and Pro
 - `kube-node-lease` – Stores node heartbeat information.
 
 **Important:** Not all Kubernetes resources belong to a Namespace. For example, Nodes and PersistentVolumes are cluster-level resources.
+
+## Q7. What are Labels, Selectors and Annotations?
+
+**Answer:**
+
+**Labels** are key-value pairs used to identify and organize Kubernetes objects. For example, `app=web` or `env=prod`.
+
+**Selectors** are used to find objects based on their labels. For example, a Service uses selectors to find its Pods, and a Deployment uses them to manage its ReplicaSets.
+
+**Annotations** are also key-value pairs, but they store additional information about an object, such as build numbers or tool configurations. Unlike labels, annotations cannot be used for selecting objects.
+
+## Q8. What is the declarative vs imperative approach?
+
+**Answer:**
+
+There are two ways to manage resources in Kubernetes:
+
+**1. Imperative Approach:**
+- We directly give commands to Kubernetes to create or manage resources.
+- Examples: `kubectl run`, `kubectl scale`.
+
+**2. Declarative Approach:**
+- We define the desired configuration in a YAML file and apply it using `kubectl apply`.
+- Kubernetes automatically makes the changes to match the defined configuration.
+
+**Declarative approach is preferred** because YAML files can be stored in Git, making configuration management repeatable and supporting GitOps practices.
+
+## Q9. What is the desired state vs current state (Reconciliation Loop)?
+
+**Answer:**
+
+**Desired State** means what we want our Kubernetes cluster to look like.
+
+**Current State** means what is actually running in the cluster.
+
+For example, if we define `replicas: 3`, Kubernetes should run 3 Pods.
+
+If only 2 Pods are running, the Kubernetes controller automatically creates one more Pod to match the desired state.
+
+This continuous process of comparing the desired state with the current state and fixing differences is called the **Reconciliation Loop**.
+
+## Q10. What are the main parts of a Kubernetes YAML file?
+
+**Answer:**
+
+A Kubernetes YAML file mainly contains four top-level fields:
+
+1. **apiVersion:** Defines which API version is used for the Kubernetes object.
+2. **kind:** Defines the type of object, such as Deployment, Pod or Service.
+3. **metadata:** Contains information about the object, such as its name, namespace and labels.
+4. **spec:** Defines the desired state or configuration of the object.
+
+**Example:**
+
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: web
+    spec:
+      replicas: 3
+
+Here:
+- `apiVersion` defines the API version.
+- `kind` specifies that we are creating a Deployment.
+- `metadata` defines the name of the Deployment.
+- `spec` defines that we want 3 replicas.
+
+## Q11. What is a CNI Plugin?
+
+**Answer:**
+
+CNI stands for **Container Network Interface**.
+
+A CNI plugin is responsible for providing network connectivity to Kubernetes Pods.
+
+It assigns IP addresses to Pods and allows Pods running on different worker nodes to communicate with each other.
+
+**Examples of CNI plugins:**
+- Calico
+- Flannel
+- Cilium
+- AWS VPC CNI
+
+**Important:** In the Kubernetes network model, every Pod gets its own IP address and can communicate with other Pods across nodes without NAT.
+
+## Q12. What is a Kubernetes Distribution / Managed Service? Name some.
+
+**Answer:**
+
+A Kubernetes distribution is a packaged version of Kubernetes that makes it easier to install, manage and run Kubernetes clusters.
+
+Some Kubernetes distributions and managed services are:
+
+**1. Managed Kubernetes Services:**
+- **EKS:** Amazon Elastic Kubernetes Service (AWS).
+- **AKS:** Azure Kubernetes Service (Microsoft Azure).
+- **GKE:** Google Kubernetes Engine (Google Cloud).
+
+**2. Local / Learning Kubernetes:**
+- Minikube
+- Kind
+- K3s
+- Docker Desktop
+
+**3. Self-Managed Kubernetes:**
+- kubeadm
+
+**4. Enterprise Kubernetes Distribution:**
+- OpenShift (Red Hat).
